@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Груминг-салон «Лапка» — стрижка и уход за животными</title>
+<meta name="description" content="Груминг-салон для собак и кошек: гигиенический груминг, стрижка, мытьё, экспресс-линька. Онлайн-запись.">
+<style>
+  :root {
+    --bg: #fdf8f1;
+    --card: #ffffff;
+    --ink: #2b2620;
+    --muted: #7a7066;
+    --accent: #ff7a59;
+    --accent-dark: #e05f3f;
+    --teal: #2f9e8f;
+    --cream: #f6ecdd;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(253, 248, 241, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #efe4d4;
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
+  .logo .paw {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--accent); display: grid; place-items: center;
+  }
+  .logo .paw svg { width: 22px; height: 22px; }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff;
+    text-decoration: none; font-weight: 700; font-size: 15px;
+    padding: 13px 26px; border-radius: 999px; border: none; cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn.ghost:hover { background: var(--accent); color: #fff; }
+
+  /* Hero */
+  .hero { padding: 72px 0 64px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center;
+  }
+  .hero h1 { font-size: 46px; line-height: 1.15; margin-bottom: 20px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.lead { font-size: 18px; color: var(--muted); margin-bottom: 30px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 36px; margin-top: 40px; }
+  .hero-stats .num { font-size: 28px; font-weight: 800; color: var(--teal); }
+  .hero-stats .lbl { font-size: 14px; color: var(--muted); }
+  .hero-card {
+    background: var(--cream); border-radius: 28px; padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card .big-paw { position: absolute; right: -30px; bottom: -30px; opacity: .12; width: 220px; }
+  .hero-card h3 { font-size: 20px; margin-bottom: 16px; }
+  .hero-card ul { list-style: none; display: grid; gap: 12px; }
+  .hero-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .check {
+    flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--teal); color: #fff; display: grid; place-items: center;
+    font-size: 12px; font-weight: 700; margin-top: 2px;
+  }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .section-title { text-align: center; margin-bottom: 14px; font-size: 32px; }
+  .section-sub { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 44px; }
+
+  /* Services */
+  .services { background: var(--card); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service {
+    background: var(--bg); border: 1px solid #f0e6d8; border-radius: var(--radius);
+    padding: 28px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(43, 38, 32, .08); }
+  .service .icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--cream); display: grid; place-items: center;
+  }
+  .service .icon svg { width: 28px; height: 28px; }
+  .service h3 { font-size: 19px; }
+  .service p { color: var(--muted); font-size: 14px; flex: 1; }
+  .service .price { font-weight: 800; color: var(--teal); font-size: 17px; }
+  .service .price small { color: var(--muted); font-weight: 400; font-size: 12px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
+  .step {
+    background: var(--card); border-radius: var(--radius); padding: 26px 22px;
+    position: relative; border: 1px solid #f0e6d8;
+  }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: block; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 800;
+    display: grid; place-items: center; margin-bottom: 14px;
+  }
+  .step h3 { font-size: 17px; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--muted); }
+
+  /* Reviews */
+  .reviews { background: var(--teal); color: #fff; }
+  .reviews .section-title, .reviews .section-sub { color: #fff; }
+  .reviews .section-sub { opacity: .85; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review {
+    background: rgba(255, 255, 255, .1); border-radius: var(--radius);
+    padding: 26px; backdrop-filter: blur(4px);
+  }
+  .review .stars { color: #ffd166; font-size: 18px; letter-spacing: 3px; margin-bottom: 12px; }
+  .review p { font-size: 14px; opacity: .95; margin-bottom: 16px; }
+  .review .who { font-weight: 700; font-size: 14px; }
+  .review .who small { display: block; font-weight: 400; opacity: .75; }
+
+  /* CTA */
+  .cta-box {
+    background: var(--card); border-radius: 26px; padding: 52px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    border: 1px solid #f0e6d8;
+  }
+  .cta-box h2 { font-size: 30px; margin-bottom: 14px; }
+  .cta-box p { color: var(--muted); margin-bottom: 22px; }
+  form { display: grid; gap: 14px; }
+  form input, form select {
+    padding: 14px 18px; border-radius: 12px; border: 1px solid #e5d9c8;
+    font-size: 15px; font-family: inherit; background: var(--bg);
+  }
+  form input:focus, form select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .form-note { font-size: 12px; color: var(--muted); }
+
+  footer {
+    padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px;
+    border-top: 1px solid #efe4d4;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .cta-box { grid-template-columns: 1fr; }
+    .cards, .review-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 34px; }
+    .nav-links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 600px) {
+    .cards, .review-grid, .steps { grid-template-columns: 1fr; }
+    .cta-box { padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <span class="paw">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 13.2c-2.6 0-6 2.2-6 4.6 0 1.4 1 2.4 2.6 2.4 1.1 0 1.9-.5 2.6-.5s1.5.5 2.6.5c1.6 0 2.6-1 2.6-2.4 0-2.4-2.8-4.6-4.4-4.6zM6.2 8.4c-1.1-.3-2.3.6-2.6 2s.4 2.6 1.5 2.9 2.3-.6 2.6-2-.4-2.6-1.5-2.9zm11.6 0c-1.1.3-1.8 1.5-1.5 2.9s1.4 2.3 2.6 2 1.8-1.5 1.5-2.9-1.4-2.3-2.6-2zM9.4 3.6c-1.2.2-1.9 1.5-1.6 2.9s1.3 2.4 2.5 2.2 1.9-1.5 1.6-2.9-1.3-2.4-2.5-2.2zm5.2 0c-1.2-.2-2.2 1-2.5 2.2s.4 2.7 1.6 2.9 2.2-1 2.5-2.2-.4-2.7-1.6-2.9z"/></svg>
+      </span>
+      Лапка
+    </div>
+    <nav class="nav-links">
+      <a href="#services">Услуги и цены</a>
+      <a href="#steps">Как мы работаем</a>
+      <a href="#reviews">Отзывы</a>
+      <a class="btn" href="#booking">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Груминг, после которого питомца <span>не узнать</span></h1>
+      <p class="lead">Стрижка, мытьё и уход за собаками и кошками. Бережный мастер, гипоаллергенная косметика и фотоотчёт после каждого визита.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#booking">Записаться онлайн</a>
+        <a class="btn ghost" href="#services">Услуги и цены</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">1 200+</div><div class="lbl">стрижек в год</div></div>
+        <div><div class="num">4.9</div><div class="lbl">рейтинг на картах</div></div>
+        <div><div class="num">90 мин</div><div class="lbl">средний визит</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Почему хозяева выбирают «Лапку»</h3>
+      <ul>
+        <li><span class="check">+</span>Мастер работает без седации и принудительной фиксации</li>
+        <li><span class="check">+</span>Косметика подбирается под тип шерсти и чувствительную кожу</li>
+        <li><span class="check">+</span>Отправляем фотоотчёт до и после - хозяин всегда в курсе</li>
+        <li><span class="check">+</span>Первый визит - скидка 15% и консультация по домашнему уходу</li>
+      </ul>
+      <svg class="big-paw" viewBox="0 0 24 24" fill="#2f9e8f"><path d="M12 13.2c-2.6 0-6 2.2-6 4.6 0 1.4 1 2.4 2.6 2.4 1.1 0 1.9-.5 2.6-.5s1.5.5 2.6.5c1.6 0 2.6-1 2.6-2.4 0-2.4-2.8-4.6-4.4-4.6zM6.2 8.4c-1.1-.3-2.3.6-2.6 2s.4 2.6 1.5 2.9 2.3-.6 2.6-2-.4-2.6-1.5-2.9zm11.6 0c-1.1.3-1.8 1.5-1.5 2.9s1.4 2.3 2.6 2 1.8-1.5 1.5-2.9-1.4-2.3-2.6-2zM9.4 3.6c-1.2.2-1.9 1.5-1.6 2.9s1.3 2.4 2.5 2.2 1.9-1.5 1.6-2.9-1.3-2.4-2.5-2.2zm5.2 0c-1.2-.2-2.2 1-2.5 2.2s.4 2.7 1.6 2.9 2.2-1 2.5-2.2-.4-2.7-1.6-2.9z"/></svg>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title">Услуги и цены</h2>
+    <p class="section-sub">Фиксируем цену до начала работы - окончательная стоимость зависит от породы, длины шерсти и состояния шерстного покрова.</p>
+    <div class="cards">
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#ff7a59"><path d="M12 13.2c-2.6 0-6 2.2-6 4.6 0 1.4 1 2.4 2.6 2.4 1.1 0 1.9-.5 2.6-.5s1.5.5 2.6.5c1.6 0 2.6-1 2.6-2.4 0-2.4-2.8-4.6-4.4-4.6zM6.2 8.4c-1.1-.3-2.3.6-2.6 2s.4 2.6 1.5 2.9 2.3-.6 2.6-2-.4-2.6-1.5-2.9zm11.6 0c-1.1.3-1.8 1.5-1.5 2.9s1.4 2.3 2.6 2 1.8-1.5 1.5-2.9-1.4-2.3-2.6-2zM9.4 3.6c-1.2.2-1.9 1.5-1.6 2.9s1.3 2.4 2.5 2.2 1.9-1.5 1.6-2.9-1.3-2.4-2.5-2.2zm5.2 0c-1.2-.2-2.2 1-2.5 2.2s.4 2.7 1.6 2.9 2.2-1 2.5-2.2-.4-2.7-1.6-2.9z"/></svg></div>
+        <h3>Гигиенический груминг</h3>
+        <p>Мытьё профессиональной косметикой, сушка, чистка ушей, подстригание когтей, обработка подушечек лап.</p>
+        <div class="price">от 1 500 руб. <small>/ визит</small></div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#2f9e8f"><path d="M3 21l1.2-4.2L16.5 4.5a2.1 2.1 0 013 3L7.2 19.8 3 21zm14.6-14.6l1.5 1.5-2.5 2.5-1.5-1.5 2.5-2.5z"/></svg></div>
+        <h3>Стрижка под породу</h3>
+        <p>Модельная стрижка по стандарту породы или креативная по желанию хозяина. Работаем машинкой и ножницами.</p>
+        <div class="price">от 2 200 руб. <small>/ визит</small></div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#ff7a59"><path d="M12 3c3.9 4.7 7 8.1 7 11.5A7 7 0 015 14.5C5 11.1 8.1 7.7 12 3z"/></svg></div>
+        <h3>Экспресс-линька</h3>
+        <p>Вычёсывание подшёрстка фурминатором и пуходёркой. До 80% выпадения убираем за один визит.</p>
+        <div class="price">от 1 800 руб. <small>/ визит</small></div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#2f9e8f"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5 19 5 21 8.5 20.5 12c-1 4.4-8.5 9-8.5 9z"/></svg></div>
+        <h3>Спа-процедуры</h3>
+        <p>Увлажняющие маски, гидромассаж, озонотерапия. Для животных с чувствительной или проблемной кожей.</p>
+        <div class="price">от 1 200 руб. <small>/ процедура</small></div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#ff7a59"><circle cx="12" cy="12" r="9" fill="none" stroke="#ff7a59" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="#ff7a59" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Выезд на дом</h3>
+        <p>Мастер приезжает со всем оборудованием. Удобно для пожилых животных и тех, кто боится поездок.</p>
+        <div class="price">+ 800 руб. <small>/ к визиту</small></div>
+      </div>
+      <div class="service">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="#2f9e8f"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg></div>
+        <h3>Комплекс «Всё включено»</h3>
+        <p>Гигиена, стрижка и укладка в одном визите. Фиксированная цена без доплат, фото до и после в подарок.</p>
+        <div class="price">от 3 500 руб. <small>/ визит</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="container">
+    <h2 class="section-title">Как проходит визит</h2>
+    <p class="section-sub">Записываетесь за минуту, приезжаете в назначенное время - без очередей и ожидания.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Запись онлайн</h3>
+        <p>Выбираете услугу и удобное время. Перезваниваем за 15 минут и подтверждаем запись.</p>
+      </div>
+      <div class="step">
+        <h3>Знакомство с мастером</h3>
+        <p>Осматриваем шерсть и кожу, согласовываем стрижку и точную стоимость до начала работы.</p>
+      </div>
+      <div class="step">
+        <h3>Груминг</h3>
+        <p>Моем, сушим, стрижём и ухаживаем. Хозяин получает фотоотчёт на каждом этапе.</p>
+      </div>
+      <div class="step">
+        <h3>Результат</h3>
+        <p>Финальная укладка, советы по домашнему уходу и напоминание о следующем визите.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+    <h2 class="section-title">Отзывы хозяев</h2>
+    <p class="section-sub">Более 300 отзывов на картах со средней оценкой 4.9 из 5.</p>
+    <div class="review-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Наш шпиц Барон раньше дрожал в любой салон, а к «Лапке» бежит с радостью. Мастер Марина находит подход к каждой собаке.</p>
+        <div class="who">Ольга К. <small>шпиц, стрижка</small></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Заказывала экспресс-линьку для кота. Убрали всю шерсть за полтора часа, прислали фотоотчёт. Кот спокойный, я довольная.</p>
+        <div class="who">Дмитрий П. <small>британец, линька</small></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Взяли комплекс «Всё включено». Цену назвали сразу и не изменили. Пудель выглядит как с обложки, запишемся ещё.</p>
+        <div class="who">Наталья В. <small>пудель, комплекс</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="container">
+    <div class="cta-box">
+      <div>
+        <h2>Запишитесь на удобное время</h2>
+        <p>Оставьте контакты - перезвоним за 15 минут, подберём мастера и назовём точную цену по породе и весу питомца.</p>
+        <p><strong>Работаем ежедневно с 9:00 до 21:00.</strong><br>ул. Парковая, 12, ТЦ «Верный», 2 этаж</p>
+      </div>
+      <form onsubmit="event.preventDefault(); this.innerHTML='<p style=font-size:18px;font-weight:700;color:#2f9e8f>Заявка отправлена! Мы перезвоним за 15 минут.</p>';">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Телефон" required>
+        <select>
+          <option>Гигиенический груминг</option>
+          <option>Стрижка под породу</option>
+          <option>Экспресс-линька</option>
+          <option>Комплекс «Всё включено»</option>
+          <option>Выезд на дом</option>
+        </select>
+        <button class="btn" type="submit">Записаться</button>
+        <span class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Груминг-салон «Лапка» - стрижка и уход за собаками и кошками. Ежедневно 9:00-21:00, ул. Парковая, 12. Телефон: +7 (900) 123-45-67
+  </div>
+</footer>
+
+</body>
+</html>
